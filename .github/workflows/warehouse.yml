@@ -1,0 +1,42 @@
+name: warehouse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      clickhouse:
+        image: clickhouse/clickhouse-server:latest
+        env:
+          CLICKHOUSE_USER: ci
+          CLICKHOUSE_PASSWORD: ci
+          CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+        ports:
+          - 8123:8123
+        options: >-
+          --ulimit nofile=262144:262144
+          --health-cmd "wget -qO- http://localhost:8123/ping || exit 1"
+          --health-interval 5s --health-retries 20
+    env:
+      CLICKHOUSE_USER: ci
+      CLICKHOUSE_PASSWORD: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pandas pyarrow openpyxl pytest
+      - name: Check the staged tables
+        run: python -m pytest -q tests/test_staged.py
+      - name: Build the warehouse on ClickHouse server
+        run: python -m warehouse.run --server http://localhost:8123
+      - name: Check the marts
+        run: python -m pytest -q tests/test_warehouse.py
+      - name: Server version
+        run: curl -s "http://localhost:8123/?user=ci&password=ci&query=SELECT%20version()"
