@@ -18,10 +18,7 @@ jobs:
           CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
         ports:
           - 8123:8123
-        options: >-
-          --ulimit nofile=262144:262144
-          --health-cmd "wget -qO- http://localhost:8123/ping || exit 1"
-          --health-interval 5s --health-retries 20
+        options: --ulimit nofile=262144:262144
     env:
       CLICKHOUSE_USER: ci
       CLICKHOUSE_PASSWORD: ci
