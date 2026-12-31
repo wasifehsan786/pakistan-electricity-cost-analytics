@@ -70,6 +70,18 @@ SELECT period, hour, avgMerge(avg_p) AS avg_price, quantileMerge(0.1)(p10) AS p1
        quantileMerge(0.9)(p90) AS p90_price, maxMerge(max_p) AS max_price, countMerge(n) AS hours
 FROM core.price_month_hour GROUP BY period, hour;
 
+-- Price duration curve: the price exceeded in a given share of hours, per fiscal year
+CREATE TABLE marts.fact_price_duration ENGINE = MergeTree ORDER BY (fiscal_year, pct_of_hours) AS
+SELECT fiscal_year, toUInt8(round(pr * 100)) AS pct_of_hours, min(price) AS price, count() AS hours
+FROM
+(
+    SELECT d.fiscal_year AS fiscal_year, p.price AS price,
+           percent_rank() OVER (PARTITION BY d.fiscal_year ORDER BY p.price DESC) AS pr
+    FROM marts.fact_price_hour AS p
+    INNER JOIN marts.dim_month AS d ON d.period = p.period
+)
+GROUP BY fiscal_year, pct_of_hours;
+
 -- Average day in each month: demand, marginal price, generation by type (ISMO)
 CREATE TABLE marts.fact_market_profile ENGINE = MergeTree ORDER BY (period, hour, series) AS
 SELECT month AS period, assumeNotNull(hour) AS hour,
