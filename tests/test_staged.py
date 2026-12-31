@@ -136,3 +136,12 @@ def test_capacity_rows_add_to_total():
     ratio = parts / tot[["capacity_mln_rs", "energy_mln_rs"]]
     assert ratio.min().min() >= 0.98 and ratio.max().max() <= 1.005
     assert {"2017-18", "2024-25"} <= set(tot.index)
+
+
+def test_excess_loss_cost_adds_to_nepra_total():
+    d = pd.read_csv(S / "disco_losses.csv").dropna(subset=["excess_loss_cost_mln_rs"])
+    tot = d[d.disco == "Total"].set_index("fiscal_year").excess_loss_cost_mln_rs
+    parts = d[~d.disco.isin(["Total", "KE"])].groupby("fiscal_year").excess_loss_cost_mln_rs.sum()
+    both = pd.concat([parts, tot], axis=1, keys=["parts", "total"]).dropna()
+    assert len(both) >= 5
+    assert ((both.parts - both.total).abs() <= 0.01 * both.total.abs() + 5).all(), both

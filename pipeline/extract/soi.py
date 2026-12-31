@@ -56,7 +56,7 @@ def losses(text: str, report: str) -> list[dict]:
         block, j = None, i + 1
         blocks = []
         while j < len(lines) and j < i + 140:
-            s = lines[j]
+            s = re.sub(r"(\d)\s+([,.]\s?\d)", r"\1\2", lines[j])      # "63 ,939" -> "63,939"
             if re.search(r"\bDISCO\b.*description", s, re.I) and j > i + 1:
                 break
             if re.search(r"source\s*:", s, re.I):
@@ -74,7 +74,9 @@ def losses(text: str, report: str) -> list[dict]:
                     block["disco"] = d
                 if block["allowed"] is not None and block["impact"] is None and len(nums) >= len(fys) - 1 \
                         and not re.search(r"[a-z]{4}", s.replace("lost beyond target", ""), re.I):
-                    vals = nums[-len(fys):]
+                    # impacts are whole Rs million: "52.409" is 52,409 with a dot for the comma
+                    toks = [t for t in NUM.findall(s)][-len(fys):]
+                    vals = [(_n(t.replace(".", "")) if re.fullmatch(r"\(?-?\d{1,3}\.\d{3}\)?", t) else _n(t)) for t in toks]
                     block["impact"] = [None] * (len(fys) - len(vals)) + vals
             j += 1
         for b in blocks:
