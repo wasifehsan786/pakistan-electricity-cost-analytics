@@ -13,7 +13,7 @@ Why does a unit of electricity in Pakistan keep getting dearer? This project reb
 | **Gas and RLNG are what push the FCA up.** | Across 74 months where the fuel costs reconcile with the totals, gas and RLNG raised the fuel cost above the reference by Rs 1.03/kWh a month on average, while oil and coal pulled it down. The largest FCA in the record is +Rs 9.90/kWh, for June 2022. |
 | **The dearest hours are now late evening, not midday.** | Since July 2024 ISMO's hourly marginal price averages about Rs 15/kWh at 12:00 and Rs 28/kWh at 23:00. 18% of hours price under Rs 10. |
 | **A few distribution companies carry the losses.** | In FY 2024-25 PESCO, QESCO and SEPCO lost 37–39% of the units they bought, against NEPRA allowances of 14–19%. Losses beyond the allowance cost Rs 265 bn across the ten ex-WAPDA companies. QESCO collected 39% of what it billed. |
-| **Much of the fleet sits idle.** | From Jul 2024 to Sep 2026, oil plants ran at 5% of capacity and gas/RLNG plants at 35%, against 74% for nuclear. |
+| **Much of the fleet sits idle.** | From Jul 2024 to Sep 2026, oil plants ran at about 5% of capacity (3.6% when weighted by plant size) and gas/RLNG plants at 35%, against 74% for nuclear. |
 
 These are descriptive figures from official filings, not forecasts.
 
