@@ -5,7 +5,7 @@
 | Table | Period | Notes |
 |---|---|---|
 | Source-wise generation and fuel cost | Oct 2011 – Sep 2026, 159 months | NEPRA decisions to Jun 2024 (133 months), CPPA-G workbooks after (26) |
-| FCA, Rs/kWh | 138 months | Missing where the Net Total row is unreadable |
+| FCA, Rs/kWh | 139 months | Missing where the Net Total row is unreadable |
 | Fuel cost drivers | 74 months | Only months whose fuel costs add up in both columns |
 | Hourly marginal price | 1 Jul 2024 – 30 Nov 2026 | 21,192 hours, none missing |
 | ISMO monthly profiles | Sep 2023 – Nov 2026 | June and July 2026 files are broken links on ISMO's server |

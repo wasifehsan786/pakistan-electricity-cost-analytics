@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table _Measures
+ref table Fuels
+ref table FY
+ref table Months
+ref table Generation
+ref table FCA
+ref table Driver
+ref table PriceHour
+ref table PriceMH
+ref table Duration
+ref table Profile
+ref table Plants
+ref table Fleet
+ref table Capacity
+ref table DISCO
+

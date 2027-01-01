@@ -1,0 +1,75 @@
+table Capacity
+	lineageTag: 339f1a5c-db48-5f5a-9694-a51a3bc9a117
+
+	column fiscal_year
+		dataType: string
+		isHidden
+		lineageTag: bfee8879-c775-5335-acb1-85caf93e6379
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column fuel_type
+		dataType: string
+		lineageTag: b68d676e-507f-5bd6-a966-208d5c470b8c
+		summarizeBy: none
+		sourceColumn: fuel_type
+
+	column capacity_mln_rs
+		dataType: double
+		formatString: #,0
+		lineageTag: a0d1231b-7ebf-5286-9e2d-56c988cd11e1
+		summarizeBy: sum
+		sourceColumn: capacity_mln_rs
+
+	column energy_mln_rs
+		dataType: double
+		formatString: #,0
+		lineageTag: ff203ca8-1a81-5bd8-9c38-7c7086d008a6
+		summarizeBy: sum
+		sourceColumn: energy_mln_rs
+
+	column capacity_share
+		dataType: double
+		formatString: 0%
+		lineageTag: 74c720f5-11d5-54d8-b486-e99fa8361257
+		summarizeBy: none
+		sourceColumn: capacity_share
+
+	column cpp_rs_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8150df03-9480-59b0-aa15-e39f544b66f6
+		summarizeBy: none
+		sourceColumn: cpp_rs_kwh
+
+	column epp_rs_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: b8214d00-79ed-5e52-81e3-5acd7d2b2c20
+		summarizeBy: none
+		sourceColumn: epp_rs_kwh
+
+	column energy_booked_as_energy
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 82fc0d68-fdd5-5150-813e-5873ff8d4d67
+		summarizeBy: none
+		sourceColumn: energy_booked_as_energy
+
+	column source_report
+		dataType: int64
+		formatString: 0
+		lineageTag: 81a6239f-6640-539c-9993-359624679a0e
+		summarizeBy: none
+		sourceColumn: source_report
+
+	partition Capacity = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_capacity_fy.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"fiscal_year", "fuel_type", "capacity_mln_rs", "energy_mln_rs", "capacity_share", "cpp_rs_kwh", "epp_rs_kwh", "energy_booked_as_energy", "source_report"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"fiscal_year", type text}, {"fuel_type", type text}, {"capacity_mln_rs", type number}, {"energy_mln_rs", type number}, {"capacity_share", type number}, {"cpp_rs_kwh", type number}, {"epp_rs_kwh", type number}, {"energy_booked_as_energy", Int64.Type}, {"source_report", Int64.Type}})
+				in
+				    Typed

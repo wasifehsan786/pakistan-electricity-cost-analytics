@@ -1,0 +1,45 @@
+table Profile
+	lineageTag: fe3787a8-1dc4-5716-bdfa-433a44257fba
+
+	column period
+		dataType: string
+		isHidden
+		lineageTag: c314e332-fe49-5db0-8545-afb64345b331
+		summarizeBy: none
+		sourceColumn: period
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a2623fb-8a08-53aa-9371-57ea33d5298d
+		summarizeBy: none
+		sourceColumn: hour
+
+	column series
+		dataType: string
+		lineageTag: ed166cec-7e93-554e-915b-c037e321efdd
+		summarizeBy: none
+		sourceColumn: series
+
+	column kind
+		dataType: string
+		lineageTag: 70950484-5821-51d4-9aa1-f2c1fbd1e563
+		summarizeBy: none
+		sourceColumn: kind
+
+	column value
+		dataType: double
+		formatString: #,0
+		lineageTag: 4073bdee-bc26-5372-9c05-06c430f33478
+		summarizeBy: none
+		sourceColumn: value
+
+	partition Profile = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_market_profile.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"period", "hour", "series", "kind", "value"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"period", type text}, {"hour", Int64.Type}, {"series", type text}, {"kind", type text}, {"value", type number}})
+				in
+				    Typed

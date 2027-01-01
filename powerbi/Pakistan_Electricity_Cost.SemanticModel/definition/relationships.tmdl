@@ -1,0 +1,63 @@
+relationship f9037331-54ec-5663-9bd1-d2282017404e
+	fromColumn: Generation.period
+	toColumn: Months.period
+
+relationship 102ffec2-8093-5ede-851f-ec5876a61117
+	fromColumn: FCA.period
+	toColumn: Months.period
+
+relationship b275866b-ab43-5fb7-85d6-58de84767747
+	fromColumn: Driver.period
+	toColumn: Months.period
+
+relationship 514e30a0-3a8e-5ce6-b227-2c42bc38ceeb
+	fromColumn: PriceHour.period
+	toColumn: Months.period
+
+relationship 2a270094-280f-5ade-95e4-478c50fffac3
+	fromColumn: PriceMH.period
+	toColumn: Months.period
+
+relationship 39794377-cfde-5850-bc61-38b674928a58
+	fromColumn: Profile.period
+	toColumn: Months.period
+
+relationship efa4013d-b435-5be8-b0b8-8b45dad08f0c
+	fromColumn: Plants.month
+	toColumn: Months.period
+
+relationship 00878eb2-399c-520e-be68-6a40ab3eeb80
+	fromColumn: Fleet.month
+	toColumn: Months.period
+
+relationship 6fbeb08f-5537-548b-b696-c4d6f14ea6b2
+	fromColumn: Months.fiscal_year
+	toColumn: FY.fiscal_year
+
+relationship ccfd1c8c-e00d-53ab-a7bd-7831982c75f0
+	fromColumn: Capacity.fiscal_year
+	toColumn: FY.fiscal_year
+
+relationship 96b6468b-f9d3-50fb-8d7f-7e17646b6364
+	fromColumn: DISCO.fiscal_year
+	toColumn: FY.fiscal_year
+
+relationship 651557e7-8e0c-5e71-a8eb-acb9d33d4bf9
+	fromColumn: Duration.fiscal_year
+	toColumn: FY.fiscal_year
+
+relationship a156341f-95c3-5a51-9521-76e976da056c
+	fromColumn: Generation.fuel_group
+	toColumn: Fuels.fuel_group
+
+relationship 997ef95c-9618-5961-b0fc-97050e69013e
+	fromColumn: Driver.fuel_group
+	toColumn: Fuels.fuel_group
+
+relationship 0b334b91-2c3c-513e-a417-a866fa605eab
+	fromColumn: Fleet.fuel_group
+	toColumn: Fuels.fuel_group
+
+relationship 56166bc5-320b-5260-8cdf-83098964fc63
+	fromColumn: Plants.fuel_group
+	toColumn: Fuels.fuel_group

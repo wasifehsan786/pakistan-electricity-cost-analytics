@@ -1,0 +1,74 @@
+table Plants
+	lineageTag: 7bea17a5-a33c-5b08-bab9-23168ae53bac
+
+	column month
+		dataType: string
+		isHidden
+		lineageTag: b96a4813-1164-589e-a5e4-7413d87a80fc
+		summarizeBy: none
+		sourceColumn: month
+
+	column plant
+		dataType: string
+		lineageTag: a4b9a652-5025-5141-bb66-5a631af219a5
+		summarizeBy: none
+		sourceColumn: plant
+
+	column fuel
+		dataType: string
+		isHidden
+		lineageTag: 25b75b75-d2b9-5738-9c29-7416e4dcf46e
+		summarizeBy: none
+		sourceColumn: fuel
+
+	column fuel_group
+		dataType: string
+		isHidden
+		lineageTag: 3c3adb64-0c46-5ac6-b2b0-93c8b15d60e6
+		summarizeBy: none
+		sourceColumn: fuel_group
+
+	column capacity_mw
+		dataType: double
+		formatString: #,0
+		lineageTag: 249d2ff9-fea9-525c-b0df-a8f5b6ecce0d
+		summarizeBy: sum
+		sourceColumn: capacity_mw
+
+	column energy_gwh
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d8040fdc-e40d-5f09-b4ac-f6527c2a06ad
+		summarizeBy: sum
+		sourceColumn: energy_gwh
+
+	column fuel_cost_mln_rs
+		dataType: double
+		formatString: #,0
+		lineageTag: ecbfa9ae-06de-5fb2-b93f-831ca1bb4947
+		summarizeBy: sum
+		sourceColumn: fuel_cost_mln_rs
+
+	column capacity_factor
+		dataType: double
+		formatString: 0%
+		lineageTag: 189b4834-0d4b-5392-87d7-0a3b555a103b
+		summarizeBy: none
+		sourceColumn: capacity_factor
+
+	column fuel_rs_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: 61f0a2cb-ee79-5fa9-ae04-27e0055ca3d0
+		summarizeBy: none
+		sourceColumn: fuel_rs_kwh
+
+	partition Plants = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_plant_month.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"month", "plant", "fuel", "fuel_group", "capacity_mw", "energy_gwh", "fuel_cost_mln_rs", "capacity_factor", "fuel_rs_kwh"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"month", type text}, {"plant", type text}, {"fuel", type text}, {"fuel_group", type text}, {"capacity_mw", type number}, {"energy_gwh", type number}, {"fuel_cost_mln_rs", type number}, {"capacity_factor", type number}, {"fuel_rs_kwh", type number}})
+				in
+				    Typed

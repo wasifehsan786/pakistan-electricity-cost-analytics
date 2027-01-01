@@ -1,0 +1,94 @@
+table DISCO
+	lineageTag: 32fa5dd5-3c0b-5414-a911-f0ee9800e944
+
+	column disco
+		dataType: string
+		lineageTag: f7c5dbb9-345e-59a8-866d-3a7434ae295e
+		summarizeBy: none
+		sourceColumn: disco
+
+	column fiscal_year
+		dataType: string
+		isHidden
+		lineageTag: de28f13e-3b93-504e-bfb8-2c8af58b6149
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column loss_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 14a7199e-5519-5044-9d3e-0c2c79b80db5
+		summarizeBy: none
+		sourceColumn: loss_pct
+
+	column loss_allowed_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6e4b9d44-1a06-5d21-897e-0b075159aee5
+		summarizeBy: none
+		sourceColumn: loss_allowed_pct
+
+	column loss_over_allowed_pp
+		dataType: double
+		formatString: +0.0;-0.0
+		lineageTag: bdfa491a-b468-5a48-b38b-134b559dd4c3
+		summarizeBy: none
+		sourceColumn: loss_over_allowed_pp
+
+	column excess_loss_cost_mln_rs
+		dataType: double
+		formatString: #,0
+		lineageTag: 8f19bd5a-ce94-5a89-ade9-598963144abc
+		summarizeBy: sum
+		sourceColumn: excess_loss_cost_mln_rs
+
+	column units_purchased_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: da405677-ff50-55bb-b1fb-a5273254bdae
+		summarizeBy: sum
+		sourceColumn: units_purchased_gwh
+
+	column loss_source
+		dataType: string
+		lineageTag: 334259ae-b824-54f7-b5a1-a5a4aaec6bd9
+		summarizeBy: none
+		sourceColumn: loss_source
+
+	column billed_total_mln
+		dataType: double
+		formatString: #,0
+		lineageTag: cb15d39e-0902-52ac-9dad-97eadc19d886
+		summarizeBy: sum
+		sourceColumn: billed_total_mln
+
+	column collected_total_mln
+		dataType: double
+		formatString: #,0
+		lineageTag: 2979dcf8-6e43-5aa6-b675-27280600cb82
+		summarizeBy: sum
+		sourceColumn: collected_total_mln
+
+	column recovery_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: a4c98778-7720-5f00-acc0-1fd18f48f730
+		summarizeBy: none
+		sourceColumn: recovery_pct
+
+	column unpaid_mln
+		dataType: double
+		formatString: #,0
+		lineageTag: 62d2d903-fe3e-5e96-b3ea-009198906660
+		summarizeBy: sum
+		sourceColumn: unpaid_mln
+
+	partition DISCO = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_disco_fy.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"disco", "fiscal_year", "loss_pct", "loss_allowed_pct", "loss_over_allowed_pp", "excess_loss_cost_mln_rs", "units_purchased_gwh", "loss_source", "billed_total_mln", "collected_total_mln", "recovery_pct", "unpaid_mln"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"disco", type text}, {"fiscal_year", type text}, {"loss_pct", type number}, {"loss_allowed_pct", type number}, {"loss_over_allowed_pp", type number}, {"excess_loss_cost_mln_rs", type number}, {"units_purchased_gwh", type number}, {"loss_source", type text}, {"billed_total_mln", type number}, {"collected_total_mln", type number}, {"recovery_pct", type number}, {"unpaid_mln", type number}})
+				in
+				    Typed

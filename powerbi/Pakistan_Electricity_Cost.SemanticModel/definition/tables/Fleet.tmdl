@@ -1,0 +1,61 @@
+table Fleet
+	lineageTag: a2dec7c9-3984-5163-9cb5-329f52d5aa20
+
+	column month
+		dataType: string
+		isHidden
+		lineageTag: 13078a25-67dc-5212-aa1e-ba762e5d4a36
+		summarizeBy: none
+		sourceColumn: month
+
+	column fuel_group
+		dataType: string
+		isHidden
+		lineageTag: b512b7cf-bc30-5bc7-806b-cff5132cfc8f
+		summarizeBy: none
+		sourceColumn: fuel_group
+
+	column fleet_capacity_mw
+		dataType: double
+		formatString: #,0
+		lineageTag: 56daa8f4-8084-5737-be64-ae146ea118bb
+		summarizeBy: sum
+		sourceColumn: fleet_capacity_mw
+
+	column fleet_energy_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 8a05a605-77bd-5ce6-8393-acd963abbe0f
+		summarizeBy: sum
+		sourceColumn: fleet_energy_gwh
+
+	column fleet_capacity_factor
+		dataType: double
+		formatString: 0%
+		lineageTag: 2077fa8a-4ad9-57a3-837b-5f2c2205536c
+		summarizeBy: none
+		sourceColumn: fleet_capacity_factor
+
+	column plants_near_idle
+		dataType: int64
+		formatString: 0
+		lineageTag: 511779cb-c00c-5cbe-a9ca-97575a477e0b
+		summarizeBy: sum
+		sourceColumn: plants_near_idle
+
+	column plants
+		dataType: int64
+		formatString: 0
+		lineageTag: 667d8ef3-5da2-59eb-8f71-6d1682fe035f
+		summarizeBy: sum
+		sourceColumn: plants
+
+	partition Fleet = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_fleet_utilisation.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"month", "fuel_group", "fleet_capacity_mw", "fleet_energy_gwh", "fleet_capacity_factor", "plants_near_idle", "plants"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"month", type text}, {"fuel_group", type text}, {"fleet_capacity_mw", type number}, {"fleet_energy_gwh", type number}, {"fleet_capacity_factor", type number}, {"plants_near_idle", Int64.Type}, {"plants", Int64.Type}})
+				in
+				    Typed

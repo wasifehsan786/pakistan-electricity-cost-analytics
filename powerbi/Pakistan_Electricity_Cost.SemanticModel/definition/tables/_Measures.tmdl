@@ -1,0 +1,372 @@
+table _Measures
+	lineageTag: 7e4313ac-afee-5562-8668-457929387a59
+
+	/// Energy bought, actual.
+	measure 'Gen GWh' = CALCULATE ( SUM ( Generation[gwh] ), Generation[basis] = "actual" )
+		formatString: #,0
+		displayFolder: 1 Generation
+		lineageTag: 8b208b0e-92e5-5f5c-a439-f0ee489a4a89
+
+	measure 'Gen TWh' = DIVIDE ( [Gen GWh], 1000 )
+		formatString: #,0.0
+		displayFolder: 1 Generation
+		lineageTag: ddf65f72-0acb-5054-9d7b-d10096c6aa54
+
+	/// Share of the energy bought.
+	measure 'Gen Share' = DIVIDE ( [Gen GWh], CALCULATE ( [Gen GWh], REMOVEFILTERS ( Fuels ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Generation
+		lineageTag: 82b9cbfd-ba97-596b-90d8-efc1e6259279
+
+	measure 'Fuel Cost Rs bn' = DIVIDE ( CALCULATE ( SUM ( Generation[cost_mln_rs] ), Generation[basis] = "actual" ), 1000 )
+		formatString: #,0
+		displayFolder: 1 Generation
+		lineageTag: 274d110b-9436-5619-8940-e7d268fdd507
+
+	/// Fuel cost per kWh, for fuels that have one.
+	measure 'Fuel Rs per kWh' = DIVIDE ( CALCULATE ( SUM ( Generation[cost_mln_rs] ), Generation[basis] = "actual", Generation[cost_mln_rs] > 0 ), CALCULATE ( SUM ( Generation[gwh] ), Generation[basis] = "actual", Generation[cost_mln_rs] > 0 ) )
+		formatString: 0.00
+		displayFolder: 1 Generation
+		lineageTag: 3cea744a-4af9-5472-8769-8bce15545a8d
+
+	measure 'Fuel Colour' = SELECTEDVALUE ( Fuels[Colour], "#8C7F73" )
+		displayFolder: 1 Generation
+		lineageTag: 04c1ac96-a015-53fc-a98a-b38e662e943e
+
+	measure 'Oil Share FY' = CALCULATE ( [Gen Share], Fuels[fuel_group] = "Oil" )
+		formatString: 0.0%
+		displayFolder: 1 Generation
+		lineageTag: 18dd4b3a-c446-5d25-892b-9d4d5761b529
+
+	/// Fuel charges adjustment, Rs per kWh.
+	measure FCA = AVERAGE ( FCA[fca_rs_kwh] )
+		formatString: +0.00;-0.00
+		displayFolder: 2 FCA
+		lineageTag: 6b84bd20-102f-508a-8989-3a65b5442cdd
+
+	measure 'FCA Colour' = IF ( [FCA] > 0, "#F08A3C", "#3E7CC9" )
+		displayFolder: 2 FCA
+		lineageTag: f0242804-a793-588d-adde-640110aa52bb
+
+	measure 'Actual Fuel Rate' = AVERAGE ( FCA[actual_fuel_rate] )
+		formatString: 0.00
+		displayFolder: 2 FCA
+		lineageTag: b77af60a-1678-5576-a5b9-93a387295cb2
+
+	measure 'Reference Fuel Rate' = AVERAGE ( FCA[reference_fuel_rate] )
+		formatString: 0.00
+		displayFolder: 2 FCA
+		lineageTag: 99630f6a-99e7-500a-9442-bbd6a944ff5f
+
+	/// FCA times units bought.
+	measure 'FCA Impact Rs bn' = DIVIDE ( SUM ( FCA[fca_impact_mln_rs] ), 1000 )
+		formatString: +#,0;-#,0
+		displayFolder: 2 FCA
+		lineageTag: 3a37f7c6-6170-5424-9cf2-f2c1491fd0dc
+
+	/// How much a fuel moved the fuel cost per unit away from the reference.
+	measure 'Driver Rs per kWh' = SUM ( Driver[contribution_rs_kwh] )
+		formatString: +0.00;-0.00
+		displayFolder: 2 FCA
+		lineageTag: d069d6fc-a25e-5f08-acfb-5ead1f3e4894
+
+	measure 'Driver Colour' = IF ( [Driver Rs per kWh] > 0, "#F08A3C", "#3E7CC9" )
+		displayFolder: 2 FCA
+		lineageTag: 2c2a1861-848b-56c6-b783-e26c9c1c2a27
+
+	measure 'Latest FCA Period' = CALCULATE ( MAX ( FCA[period] ), NOT ISBLANK ( FCA[fca_rs_kwh] ), REMOVEFILTERS () )
+		displayFolder: 2 FCA
+		lineageTag: 059957b0-c21d-5e08-b413-5c77cc716b3e
+
+	measure 'Latest FCA' = VAR p = [Latest FCA Period] RETURN CALCULATE ( [FCA], REMOVEFILTERS (), FCA[period] = p )
+		formatString: +0.00;-0.00
+		displayFolder: 2 FCA
+		lineageTag: 777724d2-5e6e-5b16-9ecc-36ae33f1865e
+
+	/// Average hourly marginal price, Rs per kWh.
+	measure 'Avg Price' = AVERAGE ( PriceHour[price] )
+		formatString: 0.0
+		displayFolder: 3 Market
+		lineageTag: 180a50c7-acbb-5ecf-ae74-ec767bb7f53e
+
+	measure 'Avg Price MH' = AVERAGE ( PriceMH[avg_price] )
+		formatString: 0.0
+		displayFolder: 3 Market
+		lineageTag: d7f355e7-4b2b-5cf4-b5e5-268cedd01f60
+
+	measure 'P90 Price' = PERCENTILE.INC ( PriceHour[price], 0.9 )
+		formatString: 0.0
+		displayFolder: 3 Market
+		lineageTag: 67ceb4d0-1fb1-51f9-b5d3-189d68e8527a
+
+	/// Share of hours priced under Rs 10 per kWh.
+	measure 'Cheap Hours' = DIVIDE ( CALCULATE ( COUNTROWS ( PriceHour ), PriceHour[price] < 10 ), COUNTROWS ( PriceHour ) )
+		formatString: 0%
+		displayFolder: 3 Market
+		lineageTag: 42f5a72f-905a-5893-9ca8-ab06fb15612a
+
+	/// Evening (17-22h) average over the midday average (10-14h).
+	measure 'Evening Premium' = DIVIDE ( CALCULATE ( [Avg Price], PriceHour[hour] >= 17, PriceHour[hour] <= 22 ), CALCULATE ( [Avg Price], PriceHour[hour] >= 10, PriceHour[hour] <= 14 ) ) - 1
+		formatString: +0%;-0%
+		displayFolder: 3 Market
+		lineageTag: 6b30b7d6-f241-5558-88be-33a76cf8ffad
+
+	measure 'Duration Price' = AVERAGE ( Duration[price] )
+		formatString: 0.0
+		displayFolder: 3 Market
+		lineageTag: 2189de37-10e6-5978-b65a-80247e4a4ec3
+
+	measure 'System Demand MW' = CALCULATE ( AVERAGE ( Profile[value] ), Profile[series] = "System demand" )
+		formatString: #,0
+		displayFolder: 3 Market
+		lineageTag: 5128acac-f84f-53f3-b607-76edb5b0e74c
+
+	measure 'Marginal Price Profile' = CALCULATE ( AVERAGE ( Profile[value] ), Profile[series] = "Marginal price" )
+		formatString: 0.0
+		displayFolder: 3 Market
+		lineageTag: 8743f577-fd65-5080-96cf-06dc56d9a735
+
+	measure 'Solar MW' = CALCULATE ( AVERAGE ( Profile[value] ), Profile[series] = "Generation solar" )
+		formatString: #,0
+		displayFolder: 3 Market
+		lineageTag: 0127061a-8771-5280-aff0-95225f913b99
+
+	measure 'Capacity Rs bn' = DIVIDE ( CALCULATE ( SUM ( Capacity[capacity_mln_rs] ), KEEPFILTERS ( Capacity[fuel_type] <> "Total" ) ), 1000 )
+		formatString: #,0
+		displayFolder: 4 Capacity
+		lineageTag: 62afadb4-69a5-5a78-af35-77f1a9cf14d8
+
+	measure 'Energy Rs bn' = DIVIDE ( CALCULATE ( SUM ( Capacity[energy_mln_rs] ), KEEPFILTERS ( Capacity[fuel_type] <> "Total" ) ), 1000 )
+		formatString: #,0
+		displayFolder: 4 Capacity
+		lineageTag: af66b991-51dd-5ed2-a842-6c122baa52ce
+
+	/// Capacity payments as a share of capacity plus energy payments.
+	measure 'Capacity Share' = DIVIDE ( [Capacity Rs bn], [Capacity Rs bn] + [Energy Rs bn] )
+		formatString: 0%
+		displayFolder: 4 Capacity
+		lineageTag: f8650aa9-46fa-5b4a-a737-12d42f836904
+
+	measure CPP = CALCULATE ( AVERAGE ( Capacity[cpp_rs_kwh] ), Capacity[fuel_type] = "Total" )
+		formatString: 0.00
+		displayFolder: 4 Capacity
+		lineageTag: 6b4b6471-bfa2-5334-8754-b1458ecf4153
+
+	measure EPP = CALCULATE ( AVERAGE ( Capacity[epp_rs_kwh] ), Capacity[fuel_type] = "Total" )
+		formatString: 0.00
+		displayFolder: 4 Capacity
+		lineageTag: f782d8a9-f9cf-571d-99f7-c71fed1a9378
+
+	/// Capacity factor weighted by capacity.
+	measure 'Fleet CF' = DIVIDE ( SUMX ( Fleet, Fleet[fleet_capacity_factor] * Fleet[fleet_capacity_mw] ), SUM ( Fleet[fleet_capacity_mw] ) )
+		formatString: 0%
+		displayFolder: 4 Capacity
+		lineageTag: 493458f7-b8b7-507e-a399-7ecd55b26316
+
+	measure 'Fleet MW' = SUM ( Fleet[fleet_capacity_mw] )
+		formatString: #,0
+		displayFolder: 4 Capacity
+		lineageTag: c09301f0-a93f-5118-8ca9-49c96f98ca11
+
+	/// Plants running under 5% of capacity in the month.
+	measure 'Idle Plants' = SUM ( Fleet[plants_near_idle] )
+		formatString: 0
+		displayFolder: 4 Capacity
+		lineageTag: 5faa124c-7e7e-5c46-9cc3-1a5cd0d93ebe
+
+	measure 'Plant CF' = AVERAGE ( Plants[capacity_factor] )
+		formatString: 0%
+		displayFolder: 4 Capacity
+		lineageTag: c51fecf1-761a-516b-9c03-45ad7fed899d
+
+	measure 'Plant MW' = SUM ( Plants[capacity_mw] )
+		formatString: #,0
+		displayFolder: 4 Capacity
+		lineageTag: 69d0fbcf-fa72-58f8-958c-4db06df9c8f8
+
+	measure 'Plant GWh' = SUM ( Plants[energy_gwh] )
+		formatString: #,0.0
+		displayFolder: 4 Capacity
+		lineageTag: b41673cf-7b13-581c-ab5e-5671b1915879
+
+	measure 'Plant Fuel Rs per kWh' = DIVIDE ( SUM ( Plants[fuel_cost_mln_rs] ), SUM ( Plants[energy_gwh] ) )
+		formatString: 0.00
+		displayFolder: 4 Capacity
+		lineageTag: ac88917e-c902-5806-9589-e397cc239c12
+
+	measure 'Capacity Colour' = SWITCH ( SELECTEDVALUE ( Capacity[fuel_type] ), "WAPDA hydel", "#3E7CC9", "IPP hydel", "#6A9BD8", "Wind", "#59B8C9", "Solar", "#8FD3DC", "Nuclear", "#3FB39A", "Bagasse", "#9DBA5A", "Coal", "#E8C547", "RLNG, gas & HSD", "#F08A3C", "RFO", "#D9452B", "GENCO thermal", "#B5653A", "#8C7F73" )
+		displayFolder: 4 Capacity
+		lineageTag: f29eea35-3816-5414-8b86-f68b4f45135a
+
+	/// Units lost as % of units bought.
+	measure 'Loss %' = AVERAGE ( DISCO[loss_pct] )
+		formatString: 0.0
+		displayFolder: 5 DISCOs
+		lineageTag: a4051758-4549-55b6-8a93-ba4c0793b35e
+
+	/// NEPRA's allowed loss level.
+	measure 'Allowed Loss %' = AVERAGE ( DISCO[loss_allowed_pct] )
+		formatString: 0.0
+		displayFolder: 5 DISCOs
+		lineageTag: 89ac8ded-7ea4-5173-964f-ea3f5085da80
+
+	measure 'Over Allowance pp' = [Loss %] - [Allowed Loss %]
+		formatString: +0.0;-0.0
+		displayFolder: 5 DISCOs
+		lineageTag: 44776f70-384a-50c7-a9b4-0aa016c05c97
+
+	/// Cost of units lost beyond NEPRA's allowance.
+	measure 'Excess Loss Rs bn' = DIVIDE ( SUM ( DISCO[excess_loss_cost_mln_rs] ), 1000 )
+		formatString: #,0.0
+		displayFolder: 5 DISCOs
+		lineageTag: 1ffcf667-e4cc-54f6-9deb-b2cceface0f8
+
+	/// Bills collected as % of bills issued.
+	measure 'Recovery %' = AVERAGE ( DISCO[recovery_pct] )
+		formatString: 0.0
+		displayFolder: 5 DISCOs
+		lineageTag: 15ed9e9b-a78f-52ed-9437-3a82a4f0c84d
+
+	measure 'Unpaid Rs bn' = DIVIDE ( SUM ( DISCO[unpaid_mln] ), 1000 )
+		formatString: #,0.0
+		displayFolder: 5 DISCOs
+		lineageTag: ed0c9748-3354-55bc-8f66-45574d263514
+
+	measure 'Loss Colour' = IF ( [Over Allowance pp] > 5, "#D9452B", IF ( [Over Allowance pp] > 0, "#F08A3C", "#3E7CC9" ) )
+		displayFolder: 5 DISCOs
+		lineageTag: 89729dd3-cc35-5e1f-bbc2-0f304284e657
+
+	measure 'Recovery Colour' = IF ( [Recovery %] < 90, "#D9452B", IF ( [Recovery %] < 98, "#F08A3C", "#3E7CC9" ) )
+		displayFolder: 5 DISCOs
+		lineageTag: 5fb03380-bd3f-5761-b0b9-f06f63758ca5
+
+	measure 'K Cap Share' = FORMAT ( CALCULATE ( [Capacity Share], FY[fiscal_year] = "2024-25" ), "0%" )
+		displayFolder: 9 Tiles
+		lineageTag: bb681813-0440-5dfb-a0a2-d42fb1882fc4
+
+	measure 'K Cap Share Detail' = "FY 2024-25 · was " & FORMAT ( CALCULATE ( [Capacity Share], FY[fiscal_year] = "2017-18" ), "0%" ) & " in FY 2017-18"
+		displayFolder: 9 Tiles
+		lineageTag: c6d053be-0649-5dfb-be03-5e9196adf672
+
+	measure 'K CPP' = "Rs " & FORMAT ( CALCULATE ( [CPP], FY[fiscal_year] = "2024-25" ), "0.00" )
+		displayFolder: 9 Tiles
+		lineageTag: 4b0da213-8019-5109-ad0c-9eca498e39d0
+
+	measure 'K CPP Detail' = "per kWh for capacity · fuel Rs " & FORMAT ( CALCULATE ( [EPP], FY[fiscal_year] = "2024-25" ), "0.00" )
+		displayFolder: 9 Tiles
+		lineageTag: d531dbef-97b0-5051-8ba8-712bbc400db5
+
+	measure 'K FCA' = FORMAT ( [Latest FCA], "+0.00;-0.00" )
+		displayFolder: 9 Tiles
+		lineageTag: b2378058-e929-5429-a8e9-8decdf9b44b0
+
+	measure 'K FCA Detail' = FORMAT ( DATEVALUE ( [Latest FCA Period] & "-01" ), "mmm yyyy" ) & " · Rs per kWh"
+		displayFolder: 9 Tiles
+		lineageTag: db733134-09df-5c9e-b248-f2d73c3d6d18
+
+	measure 'K FCA Colour' = IF ( [Latest FCA] > 0, "#F08A3C", "#3E7CC9" )
+		displayFolder: 9 Tiles
+		lineageTag: 954fa580-b473-56b4-975f-365420435f61
+
+	measure 'K Oil' = FORMAT ( CALCULATE ( [Oil Share FY], FY[fiscal_year] = "2024-25", REMOVEFILTERS ( Months ) ), "0.0%" )
+		displayFolder: 9 Tiles
+		lineageTag: a34495a3-a5bc-5abe-8e7d-f1eb906730e9
+
+	measure 'K Oil Detail' = "of energy bought · " & FORMAT ( CALCULATE ( [Oil Share FY], FY[fiscal_year] = "2014-15", REMOVEFILTERS ( Months ) ), "0%" ) & " in FY 2014-15"
+		displayFolder: 9 Tiles
+		lineageTag: 0e57fc2c-3daf-5031-a282-8f80a0e4663f
+
+	measure 'K Excess' = "Rs " & FORMAT ( CALCULATE ( [Excess Loss Rs bn], FY[fiscal_year] = "2024-25", DISCO[disco] <> "KE" ), "0" ) & " bn"
+		displayFolder: 9 Tiles
+		lineageTag: a6450e40-dc11-590c-9645-0ebac5674113
+
+	measure 'K Excess Detail' = "losses above NEPRA targets · FY 2024-25"
+		displayFolder: 9 Tiles
+		lineageTag: 5d9ea188-a3db-55a8-a37d-e60dc805454b
+
+	measure 'K Hot Colour' = "#F08A3C"
+		displayFolder: 9 Tiles
+		lineageTag: fa92cf2e-ac40-58ce-b85d-0dd41ad15132
+
+	measure 'K Ember Colour' = "#D9452B"
+		displayFolder: 9 Tiles
+		lineageTag: b32b0405-0f18-52d5-ba6f-63517756abea
+
+	measure 'K Cool Colour' = "#3E7CC9"
+		displayFolder: 9 Tiles
+		lineageTag: 5e2c99d0-1a58-581c-a24e-908e26e0578b
+
+	measure 'As Of' = "Monthly to " & FORMAT ( DATEVALUE ( CALCULATE ( MAX ( FCA[period] ), REMOVEFILTERS () ) & "-01" ), "mmm yyyy" )
+		displayFolder: 9 Tiles
+		lineageTag: ee783c11-809b-5a38-807e-3d2e9ec812d5
+
+	measure 'As Of Hourly' = "Hourly to " & FORMAT ( CALCULATE ( MAX ( PriceHour[date] ), REMOVEFILTERS () ), "d mmm yyyy" )
+		displayFolder: 9 Tiles
+		lineageTag: 65ac3a4d-b8e8-524c-95c1-924014407e5b
+
+	measure 'M Avg' = "Rs " & FORMAT ( [Avg Price], "0.0" )
+		displayFolder: 9 Tiles
+		lineageTag: 51e8d98a-f5c7-51ee-bc29-d0e58a47c116
+
+	measure 'M P90' = "Rs " & FORMAT ( [P90 Price], "0.0" )
+		displayFolder: 9 Tiles
+		lineageTag: d3dd8459-5e2e-572c-9ef4-9205e9d0466f
+
+	measure 'M Cheap' = FORMAT ( [Cheap Hours], "0%" )
+		displayFolder: 9 Tiles
+		lineageTag: 10042b32-986e-52db-bee4-cb8cba0643d0
+
+	measure 'M Evening' = FORMAT ( [Evening Premium], "+0%;-0%" )
+		displayFolder: 9 Tiles
+		lineageTag: 615731d7-7b5c-5d67-a7bf-de435765ebbf
+
+	measure 'T Driver' = "Fuel cost drivers, " & FORMAT ( DATEVALUE ( SELECTEDVALUE ( Driver[period], "2024-05" ) & "-01" ), "mmm yyyy" )
+		displayFolder: 9 Titles
+		lineageTag: 72861eb8-0939-56af-9a53-80f81c3763c5
+
+	measure 'T Profile' = "Average day, " & FORMAT ( DATEVALUE ( SELECTEDVALUE ( Months[period], "2025-06" ) & "-01" ), "mmmm yyyy" )
+		displayFolder: 9 Titles
+		lineageTag: 664e8699-bc7a-5d2e-acd9-cc5890a6ef6d
+
+	measure 'T Plants' = "Plants, " & FORMAT ( DATEVALUE ( SELECTEDVALUE ( Months[period], "2026-09" ) & "-01" ), "mmmm yyyy" )
+		displayFolder: 9 Titles
+		lineageTag: cb373aab-eed2-527d-8e7c-4286cb0eae90
+
+	measure 'T DISCO' = "Losses vs allowance, FY " & SELECTEDVALUE ( FY[fiscal_year], "2024-25" )
+		displayFolder: 9 Titles
+		lineageTag: 44cab449-eefd-57fd-b2eb-8db0d62d9c0c
+
+	measure Pip = "■"
+		displayFolder: 9 Tiles
+		lineageTag: f7ecc7b7-0b76-5852-903b-5cdbdcea5ade
+
+	measure 'M Avg Detail' = "per kWh, all hours"
+		displayFolder: 9 Tiles
+		lineageTag: 6f8205ae-5aa2-543f-83ba-c1f261de8e0a
+
+	measure 'M P90 Detail' = "per kWh or more, top tenth of hours"
+		displayFolder: 9 Tiles
+		lineageTag: cdf72ad7-37d7-5c2a-819e-e284752c77f4
+
+	measure 'M Cheap Detail' = "of hours, mostly midday solar"
+		displayFolder: 9 Tiles
+		lineageTag: 4e62ee63-bb62-5caf-986f-5fc9412aed1b
+
+	measure 'M Evening Detail' = "17–22h average over 10–14h"
+		displayFolder: 9 Tiles
+		lineageTag: aabc5478-1f5e-51a8-9034-69411f2ff5a3
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Placeholder"}, {})
+				in
+				    Source
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 0f195df3-93aa-519e-b92d-ef63dde2ef2d
+		summarizeBy: none
+		sourceColumn: Placeholder

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Pakistan_Electricity_Cost"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f8ac3bd4-a036-524e-bea9-172143742c1d"
+  }
+}

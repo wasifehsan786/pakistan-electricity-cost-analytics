@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p3",
+  "displayName": "Generation mix",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "16c09e16ee2957dd94f0",
+      "target": "aa0c09580ca253acb5e5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "16c09e16ee2957dd94f0",
+      "target": "0832cc1d0966571b9a1c",
+      "type": "NoFilter"
+    }
+  ]
+}

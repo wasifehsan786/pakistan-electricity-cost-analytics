@@ -1,0 +1,66 @@
+table Generation
+	lineageTag: b62e6838-3c32-585e-9b18-b818fa305de1
+
+	column period
+		dataType: string
+		isHidden
+		lineageTag: 8370903b-96e8-5783-98a9-9746d69c5dfe
+		summarizeBy: none
+		sourceColumn: period
+
+	column basis
+		dataType: string
+		lineageTag: af7b43ca-d5be-5d71-a400-17cac013cbab
+		summarizeBy: none
+		sourceColumn: basis
+
+	column fuel_group
+		dataType: string
+		isHidden
+		lineageTag: 5f4a82f2-0986-5c9c-ba26-19e872f89ad8
+		summarizeBy: none
+		sourceColumn: fuel_group
+
+	column gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 74a06223-1c15-524a-80d7-972d3a4de681
+		summarizeBy: sum
+		sourceColumn: gwh
+
+	column cost_mln_rs
+		dataType: double
+		formatString: #,0
+		lineageTag: 2af2f980-544d-5f22-b5a5-310318906fbb
+		summarizeBy: sum
+		sourceColumn: cost_mln_rs
+
+	column share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4d5ccda3-b856-528c-8b1b-7f705e90ea6a
+		summarizeBy: none
+		sourceColumn: share
+
+	column fuel_rs_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: b76b8466-69b3-5193-9b00-9c11193f8134
+		summarizeBy: none
+		sourceColumn: fuel_rs_kwh
+
+	column source_type
+		dataType: string
+		lineageTag: db26c98d-46cc-5179-afed-c8cf2c6da6d9
+		summarizeBy: none
+		sourceColumn: source_type
+
+	partition Generation = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_generation_month.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"period", "basis", "fuel_group", "gwh", "cost_mln_rs", "share", "fuel_rs_kwh", "source_type"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"period", type text}, {"basis", type text}, {"fuel_group", type text}, {"gwh", type number}, {"cost_mln_rs", type number}, {"share", type number}, {"fuel_rs_kwh", type number}, {"source_type", type text}})
+				in
+				    Typed

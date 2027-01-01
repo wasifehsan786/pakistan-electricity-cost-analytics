@@ -1,0 +1,31 @@
+table Fuels
+	lineageTag: 4dd8734f-5aad-506b-bb4d-0dc488675f24
+
+	column fuel_group
+		dataType: string
+		isDataTypeInferred
+		lineageTag: 56cc4c69-464d-5d69-a678-915beca4c036
+		summarizeBy: none
+		sourceColumn: [fuel_group]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isDataTypeInferred
+		formatString: 0
+		isHidden
+		lineageTag: b861487e-2f29-5872-be38-1c5309f11ced
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	column Colour
+		dataType: string
+		isDataTypeInferred
+		isHidden
+		lineageTag: 8c0092f0-e439-54b3-ab7a-4d17be815a8f
+		summarizeBy: none
+		sourceColumn: [Colour]
+
+	partition Fuels = calculated
+		mode: import
+		source = DATATABLE ( "fuel_group", STRING, "Order", INTEGER, "Colour", STRING, { { "Hydel", 1, "#3E7CC9" }, { "Wind & solar", 2, "#59B8C9" }, { "Nuclear", 3, "#3FB39A" }, { "Bagasse", 4, "#9DBA5A" }, { "Coal", 5, "#E8C547" }, { "Gas & RLNG", 6, "#F08A3C" }, { "Oil", 7, "#D9452B" }, { "Import & mixed", 8, "#8C7F73" } } )

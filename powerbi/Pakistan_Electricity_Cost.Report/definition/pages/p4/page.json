@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p4",
+  "displayName": "Market hours",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "b88404d7a0e65c689a50",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "c5c7dd1e4843558fb539",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "85fcc44ae59553368c87",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "8e48f6ea0ffd5669899e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "d16b59cf849c531ca23a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "4af7b95e04325ed4a622",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "e906a85a75bf57ca8ebd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "895102714a98503f958b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "c84cda8ca21a5d0e8680",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "dd19c268924152be9efd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "e922c5a78aaa52869ab2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "9d7bf24b2faf55d3b803",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "66e81ada30f859ff990b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "8c4762acd9415dc7896c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "bad181cb05d256f49987",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf6cb93512df5d1bb4c6",
+      "target": "b1214b6f66055009b902",
+      "type": "NoFilter"
+    }
+  ]
+}

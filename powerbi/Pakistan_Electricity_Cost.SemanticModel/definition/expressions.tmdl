@@ -1,0 +1,5 @@
+expression MartsUrl = "https://raw.githubusercontent.com/wasifehsan786/pakistan-electricity-cost-analytics/main/data/marts/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 3c230c20-792f-5773-acaf-212b1c682438
+
+	annotation PBI_ResultType = Text
+

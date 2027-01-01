@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Pakistan_Electricity_Cost"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "da2ee05d-9f25-55e6-b67b-19124b04f768"
+  }
+}

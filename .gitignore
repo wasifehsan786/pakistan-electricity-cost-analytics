@@ -6,3 +6,5 @@ __pycache__/
 raw/
 ocr_work/
 *.pbix.bak
+# Power BI local cache and settings
+powerbi/**/.pbi/

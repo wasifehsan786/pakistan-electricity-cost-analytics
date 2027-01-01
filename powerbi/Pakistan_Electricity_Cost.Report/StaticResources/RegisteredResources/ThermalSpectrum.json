@@ -1,0 +1,290 @@
+{
+  "name": "Thermal Spectrum",
+  "dataColors": [
+    "#3E7CC9",
+    "#59B8C9",
+    "#3FB39A",
+    "#9DBA5A",
+    "#E8C547",
+    "#F08A3C",
+    "#D9452B",
+    "#8C7F73"
+  ],
+  "foreground": "#F4EEE8",
+  "foregroundNeutralSecondary": "#A39486",
+  "foregroundNeutralTertiary": "#6E6258",
+  "background": "#1C1816",
+  "backgroundLight": "#252019",
+  "backgroundNeutral": "#2E2621",
+  "tableAccent": "#F08A3C",
+  "good": "#3E7CC9",
+  "neutral": "#E8C547",
+  "bad": "#D9452B",
+  "maximum": "#D9452B",
+  "center": "#E8C547",
+  "minimum": "#3E7CC9",
+  "hyperlink": "#E8C547",
+  "visitedHyperlink": "#F08A3C",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#F4EEE8"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#F4EEE8"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#A39486"
+    },
+    "callout": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 22,
+      "color": "#F4EEE8"
+    },
+    "largeTitle": {
+      "fontFace": "Bahnschrift SemiBold",
+      "fontSize": 15,
+      "color": "#F4EEE8"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#141110"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#141110"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2E2621"
+              }
+            },
+            "radius": 2
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1C1816"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontSize": 11,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": {
+              "solid": {
+                "color": "#F4EEE8"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#A39486"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#2E2621"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#A39486"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#2E2621"
+              }
+            },
+            "gridlineStyle": "dotted"
+          }
+        ],
+        "legend": [
+          {
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#A39486"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "fontSize": 9,
+            "color": {
+              "solid": {
+                "color": "#F4EEE8"
+              }
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": {
+              "solid": {
+                "color": "#1C1816"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#A39486"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "background": {
+              "solid": {
+                "color": "#252019"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#F4EEE8"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#A39486"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "values": [
+          {
+            "backColorPrimary": {
+              "solid": {
+                "color": "#1C1816"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#252019"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#F4EEE8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "values": [
+          {
+            "backColorPrimary": {
+              "solid": {
+                "color": "#1C1816"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#1C1816"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#F4EEE8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tooltipStyle": {
+      "*": {
+        "tooltip": [
+          {
+            "titleFontColor": {
+              "solid": {
+                "color": "#A39486"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#F4EEE8"
+              }
+            },
+            "fontSize": 9,
+            "background": {
+              "solid": {
+                "color": "#0D0B0A"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+table FCA
+	lineageTag: e3498d89-9cc2-5573-93ce-563114ed774e
+
+	column period
+		dataType: string
+		isHidden
+		lineageTag: 4dba2fa4-0d3f-5f70-a10a-d668abacf22f
+		summarizeBy: none
+		sourceColumn: period
+
+	column source_type
+		dataType: string
+		lineageTag: e0b03531-d2ff-5d5e-a071-cfd207258624
+		summarizeBy: none
+		sourceColumn: source_type
+
+	column source_document
+		dataType: string
+		lineageTag: 2c1bd9b2-3ac0-5691-8a06-46a36bef8020
+		summarizeBy: none
+		sourceColumn: source_document
+
+	column actual_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 013ecb09-2ef3-5450-a749-d6e589ccd823
+		summarizeBy: sum
+		sourceColumn: actual_gwh
+
+	column reference_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 73643ee5-3540-599a-a334-f7a92d315eaf
+		summarizeBy: sum
+		sourceColumn: reference_gwh
+
+	column demand_gap_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 056910c1-7d40-525a-bc4d-2f01340784f4
+		summarizeBy: sum
+		sourceColumn: demand_gap_gwh
+
+	column actual_fuel_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5394bac9-d73c-5e74-b672-e7027b9de5c2
+		summarizeBy: none
+		sourceColumn: actual_fuel_rate
+
+	column reference_fuel_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4b240230-572d-546f-8021-fa51be83e6d7
+		summarizeBy: none
+		sourceColumn: reference_fuel_rate
+
+	column fca_rs_kwh
+		dataType: double
+		formatString: +0.00;-0.00
+		lineageTag: 1360e7d5-d24c-5e69-9c81-63b4efce01c0
+		summarizeBy: none
+		sourceColumn: fca_rs_kwh
+
+	column fca_impact_mln_rs
+		dataType: double
+		formatString: #,0
+		lineageTag: 3f664add-680d-5b6d-ba90-c6b91123f750
+		summarizeBy: sum
+		sourceColumn: fca_impact_mln_rs
+
+	partition FCA = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_fca_month.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"period", "source_type", "source_document", "actual_gwh", "reference_gwh", "demand_gap_gwh", "actual_fuel_rate", "reference_fuel_rate", "fca_rs_kwh", "fca_impact_mln_rs"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"period", type text}, {"source_type", type text}, {"source_document", type text}, {"actual_gwh", type number}, {"reference_gwh", type number}, {"demand_gap_gwh", type number}, {"actual_fuel_rate", type number}, {"reference_fuel_rate", type number}, {"fca_rs_kwh", type number}, {"fca_impact_mln_rs", type number}})
+				in
+				    Typed

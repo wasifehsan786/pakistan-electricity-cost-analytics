@@ -1,0 +1,61 @@
+table PriceMH
+	lineageTag: 172377a7-9754-5066-8269-679d22931040
+
+	column period
+		dataType: string
+		isHidden
+		lineageTag: f52f647c-1c38-5ebc-a4da-a0399eb57cec
+		summarizeBy: none
+		sourceColumn: period
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 362e96e9-402f-5a1f-9fea-d7e057b64776
+		summarizeBy: none
+		sourceColumn: hour
+
+	column avg_price
+		dataType: double
+		formatString: 0.0
+		lineageTag: 21df0c4e-e010-548d-9821-9ce073779b39
+		summarizeBy: none
+		sourceColumn: avg_price
+
+	column p10_price
+		dataType: double
+		formatString: 0.0
+		lineageTag: d7603f79-8c25-513b-88cc-e427200293b3
+		summarizeBy: none
+		sourceColumn: p10_price
+
+	column p90_price
+		dataType: double
+		formatString: 0.0
+		lineageTag: 9e8b5ce9-4b43-54d0-aec0-68755f36c82f
+		summarizeBy: none
+		sourceColumn: p90_price
+
+	column max_price
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6cc96c16-46bd-58ae-8053-3157fab5d0f5
+		summarizeBy: none
+		sourceColumn: max_price
+
+	column hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 55f88874-a9b4-5a84-9587-04a8031949a5
+		summarizeBy: sum
+		sourceColumn: hours
+
+	partition PriceMH = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_price_month_hour.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"period", "hour", "avg_price", "p10_price", "p90_price", "max_price", "hours"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"period", type text}, {"hour", Int64.Type}, {"avg_price", type number}, {"p10_price", type number}, {"p90_price", type number}, {"max_price", type number}, {"hours", Int64.Type}})
+				in
+				    Typed

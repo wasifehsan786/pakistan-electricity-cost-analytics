@@ -1,0 +1,71 @@
+table PriceHour
+	lineageTag: 09315ca8-4ffe-52fd-85b5-615f5c73a42e
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 99f0a397-6986-54e6-bdb6-f885117fa8c9
+		summarizeBy: none
+		sourceColumn: date
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 41ffd2f9-c9a8-5b15-b383-76938275febb
+		summarizeBy: none
+		sourceColumn: hour
+
+	column price
+		dataType: double
+		formatString: 0.00
+		lineageTag: d7a173c1-a01b-57dd-a2b0-01cb8e8e6d8b
+		summarizeBy: none
+		sourceColumn: price
+
+	column period
+		dataType: string
+		isHidden
+		lineageTag: 9cf79ff6-b5da-5914-9587-fb1fdfed35dc
+		summarizeBy: none
+		sourceColumn: period
+
+	column weekday
+		dataType: int64
+		formatString: 0
+		lineageTag: 75387ad6-7d65-5c82-9c8f-7e1109d8343e
+		summarizeBy: none
+		sourceColumn: weekday
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4dda215c-8615-5400-a397-fed3e4f7538a
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_evening_peak
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 82ec1d51-4f34-5f0a-9368-6d9e07d3a174
+		summarizeBy: none
+		sourceColumn: is_evening_peak
+
+	column duration_rank
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: 2b7d4572-c8b8-501c-8372-e063f222fd4d
+		summarizeBy: none
+		sourceColumn: duration_rank
+
+	partition PriceHour = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_price_hour.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"date", "hour", "price", "period", "weekday", "is_weekend", "is_evening_peak", "duration_rank"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"date", type date}, {"hour", Int64.Type}, {"price", type number}, {"period", type text}, {"weekday", Int64.Type}, {"is_weekend", Int64.Type}, {"is_evening_peak", Int64.Type}, {"duration_rank", type number}})
+				in
+				    Typed

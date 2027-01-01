@@ -17,6 +17,23 @@ Why does a unit of electricity in Pakistan keep getting dearer? This project reb
 
 These are descriptive figures from official filings, not forecasts.
 
+## Dashboard
+
+Power BI, six pages in the *Thermal Spectrum* theme: every fuel is coloured by how costly it is to burn, from cool hydel to hot oil, and the same key runs down the rail on every page.
+
+![Overview](docs/images/1_overview.jpg)
+
+| | |
+|---|---|
+| ![Fuel cost and FCA](docs/images/2_fuel_cost_fca.jpg) | ![Generation mix](docs/images/3_generation_mix.jpg) |
+| **Fuel cost & FCA** · monthly FCA, a year-by-month calendar, and what moved the fuel cost fuel by fuel | **Generation mix** · energy bought by fuel each month, rank by share, share against fuel cost |
+| ![Market hours](docs/images/4_market_hours.jpg) | ![Capacity and plants](docs/images/5_capacity_plants.jpg) |
+| **Market hours** · hourly marginal price by month and hour, the average day, price duration | **Capacity & plants** · capacity payments by plant type, share of capacity used, every plant |
+| ![Distribution](docs/images/6_distribution.jpg) | |
+| **Distribution** · losses against NEPRA's allowance, their cost, and bills collected | |
+
+Open `powerbi/Pakistan_Electricity_Cost.pbip` in Power BI Desktop and refresh; it reads the Parquet marts from this repository.
+
 ## How it works
 
 ```mermaid

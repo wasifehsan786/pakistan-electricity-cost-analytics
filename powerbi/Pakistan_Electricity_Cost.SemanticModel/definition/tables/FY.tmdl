@@ -1,0 +1,13 @@
+table FY
+	lineageTag: 99297428-ef72-57ca-85b2-de4a03f97ec9
+
+	column fiscal_year
+		dataType: string
+		isDataTypeInferred
+		lineageTag: d9abd14f-30a5-54f8-bb10-1081946eb407
+		summarizeBy: none
+		sourceColumn: [fiscal_year]
+
+	partition FY = calculated
+		mode: import
+		source = DATATABLE ( "fiscal_year", STRING, { { "2004-05" }, { "2005-06" }, { "2006-07" }, { "2007-08" }, { "2008-09" }, { "2009-10" }, { "2010-11" }, { "2011-12" }, { "2012-13" }, { "2013-14" }, { "2014-15" }, { "2015-16" }, { "2016-17" }, { "2017-18" }, { "2018-19" }, { "2019-20" }, { "2020-21" }, { "2021-22" }, { "2022-23" }, { "2023-24" }, { "2024-25" }, { "2025-26" }, { "2026-27" } } )

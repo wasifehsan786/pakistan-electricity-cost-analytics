@@ -1,0 +1,53 @@
+table Driver
+	lineageTag: ed4b41c0-85c5-5bea-8ca1-e7ef823e2fa7
+
+	column period
+		dataType: string
+		lineageTag: 7b67fed0-54b9-584e-9180-e53b17a237d9
+		summarizeBy: none
+		sourceColumn: period
+
+	column fuel_group
+		dataType: string
+		isHidden
+		lineageTag: 5cb58909-8550-5ee6-a7de-2e5c3a8ee894
+		summarizeBy: none
+		sourceColumn: fuel_group
+
+	column actual_rs_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: e0432fb9-0d3a-5e52-b1a0-51168c75b1b0
+		summarizeBy: sum
+		sourceColumn: actual_rs_kwh
+
+	column reference_rs_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2b65ca6f-795d-51b2-9f57-00c0a59c8af4
+		summarizeBy: sum
+		sourceColumn: reference_rs_kwh
+
+	column contribution_rs_kwh
+		dataType: double
+		formatString: +0.00;-0.00
+		lineageTag: de5939e7-a898-5a08-9171-ed6757957e53
+		summarizeBy: sum
+		sourceColumn: contribution_rs_kwh
+
+	column share_shift
+		dataType: double
+		formatString: +0.0%;-0.0%
+		lineageTag: b2594d43-7bce-5753-9fe7-46992c3c4327
+		summarizeBy: sum
+		sourceColumn: share_shift
+
+	partition Driver = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_fuel_cost_driver.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"period", "fuel_group", "actual_rs_kwh", "reference_rs_kwh", "contribution_rs_kwh", "share_shift"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"period", type text}, {"fuel_group", type text}, {"actual_rs_kwh", type number}, {"reference_rs_kwh", type number}, {"contribution_rs_kwh", type number}, {"share_shift", type number}})
+				in
+				    Typed

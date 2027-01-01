@@ -1,0 +1,41 @@
+table Duration
+	lineageTag: ea454c66-9f66-5345-bf68-c8cf50ff1f30
+
+	column fiscal_year
+		dataType: string
+		isHidden
+		lineageTag: 15db8365-9a2a-579a-ae81-00508d185d42
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column pct_of_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 24ebff3f-f387-5c88-ac7b-6d5945c71af5
+		summarizeBy: none
+		sourceColumn: pct_of_hours
+
+	column price
+		dataType: double
+		formatString: 0.0
+		lineageTag: f2bd23b8-e819-5fd2-861d-e1ac007d582a
+		summarizeBy: none
+		sourceColumn: price
+
+	column hours
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 0434b131-2e9e-5fc3-a219-51ee295136d1
+		summarizeBy: sum
+		sourceColumn: hours
+
+	partition Duration = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_price_duration.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"fiscal_year", "pct_of_hours", "price", "hours"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"fiscal_year", type text}, {"pct_of_hours", Int64.Type}, {"price", type number}, {"hours", Int64.Type}})
+				in
+				    Typed
