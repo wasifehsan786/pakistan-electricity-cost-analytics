@@ -28,7 +28,7 @@ For these months, either no file was found, the file has only the decision lette
 
 ## Repairs
 
-12 of 4,286 generation rows were repaired, each backed by an independent number on the same row and flagged in `quality_flag` (see [methods](methods.md)). Nothing is filled in by interpolation.
+12 of 4,313 generation rows were repaired, each backed by an independent number on the same row and flagged in `quality_flag` (see [methods](methods.md)). Nothing is filled in by interpolation.
 
 ## Limits
 

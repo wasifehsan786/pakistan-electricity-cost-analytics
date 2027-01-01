@@ -27,7 +27,7 @@ flowchart LR
     D --> E[(ClickHouse<br/>raw → core → marts)]
     E --> F[data/marts<br/>Parquet]
     F --> G[Power BI<br/>Thermal Spectrum]
-    D -. pytest .-> T{{25 checks}}
+    D -. pytest .-> T{{26 checks}}
     F -. pytest .-> T
 ```
 
@@ -66,7 +66,7 @@ pipeline/extract   readers for each publisher
 pipeline/build.py  selection, checked repairs, staged tables
 warehouse/sql      ClickHouse DDL: raw, core (materialized views), marts
 warehouse/run.py   applies the SQL on chDB or a server, exports Parquet
-tests/             25 checks on staged data and marts
+tests/             26 checks on staged data and marts
 data/staged        extracted tables (CSV)
 data/marts         warehouse output (Parquet), read by the report
 powerbi/           Power BI project (PBIP)

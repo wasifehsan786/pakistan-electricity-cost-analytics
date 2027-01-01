@@ -145,3 +145,9 @@ def test_excess_loss_cost_adds_to_nepra_total():
     both = pd.concat([parts, tot], axis=1, keys=["parts", "total"]).dropna()
     assert len(both) >= 5
     assert ((both.parts - both.total).abs() <= 0.01 * both.total.abs() + 5).all(), both
+
+
+def test_no_month_is_a_single_fuel():
+    src = pd.read_csv(S / "fca_source_month.csv")
+    a = src[(src.basis == "actual") & src.source.isin(SOURCES) & src.gwh.gt(0)]
+    assert (a.groupby("period").source.nunique() >= 5).all()

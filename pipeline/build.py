@@ -91,7 +91,8 @@ def repair_and_score(doc: pd.DataFrame) -> tuple[pd.DataFrame, float]:
                 doc.at[i, "gwh"] = round(implied[i], 2)
                 doc.at[i, "quality_flag"] = "value_from_printed_share"
                 s, gap = s_new, abs(s_new - total) / total
-    if gap > 0.02 and not (doc.loc[is_src, "source"] == "hydel").any():
+    others = doc.loc[is_src & doc.share_pct.notna()]
+    if gap > 0.02 and not (doc.loc[is_src, "source"] == "hydel").any() and len(others) >= 5:
         # the Hydel label is the one most often garbled ("Hyde!", "Ilydel"); rebuild it
         # only if residual GWh and residual share (100 - printed shares) agree
         resid = total - s

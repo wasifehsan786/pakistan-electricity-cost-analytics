@@ -18,11 +18,11 @@
 
 | Flag | When | Rows |
 |---|---|---|
-| `value_from_printed_share` | GWh contradicts the row's own printed %; share × total is used only if the month then adds up better | 4 |
-| `hydel_row_rebuilt` | Hydel's label was unreadable; the residual GWh is used only if it equals 100% minus the other printed shares, within 0.5 points | 6 |
+| `value_from_printed_share` | GWh contradicts the row's own printed %; share × total is used only if the month then adds up better | 5 |
+| `hydel_row_rebuilt` | Hydel's label was unreadable; the residual GWh is used only if it equals 100% minus the other printed shares (at least five), within 0.5 points | 5 |
 | `ocr_value_from_share` | OCR value contradicts its printed share | 2 |
 
-That is 12 of 4,286 rows. Percentages are then recomputed from GWh, because the printed ones carry typos ("21,11%").
+That is 12 of the generation rows. Percentages are then recomputed from GWh, because the printed ones carry typos ("21,11%").
 
 **FCA.** The FCA is the actual net fuel rate minus the reference net rate, both taken from the *Net Total* row of the cost table. For example, September 2016 gives 3.6718 − 6.4326 = −2.7608 Rs/kWh, which is the decision's figure. For CPPA-G months it is the FCA rate the workbook prints. Values outside ±15 Rs/kWh are treated as misreads and dropped.
 
